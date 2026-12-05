@@ -129,6 +129,9 @@ test('Web の一巡（グループ作成 → 参加 → 支払い → 清算案 
   await goTo(taro.page, groupUrl)
   await taro.page.getByRole('link', { name: '支払いを記録する' }).click()
 
+  // **画面の中から開くと、記録一覧の上にシートとして重なる**（`docs/adr/0009-web-ui.md`「ボトムシートと URL」）。
+  await expect(taro.page.getByRole('dialog', { name: '支払いを記録' })).toBeVisible()
+
   await taro.page.getByLabel('金額').fill('1000')
   await taro.page.locator('#payer').getByText('たろう').click()
   await taro.page.locator('#bearers').getByText('たろう').click()
@@ -138,10 +141,11 @@ test('Web の一巡（グループ作成 → 参加 → 支払い → 清算案 
 
   // **済んだことが伝わる**（設計「トースト」）。押しっぱなしにも、何も起きないようにも見えない。
   await expect(taro.page.getByRole('status').filter({ hasText: '支払いを記録しました' })).toBeVisible()
+  await expect(taro.page.getByRole('dialog')).toHaveCount(0)
   await expect(taro.page.getByText('宿代')).toBeVisible()
 
   // ── タブを切り替える（設計 03〜05）────────────────────────────────────────────
-  // **上端はタブで共有される**（`docs/adr/0009-web-ui.md`「上端を共有する」）。
+  // **上端と下端（タブ）は 3 つで共有される**（`docs/adr/0009-web-ui.md`「上端を共有する」）。
   // 切り替えても同じグループ名がそこに在り続け、選択だけが移る。
   const tab = (name: string) => taro.page.getByRole('link', { name, exact: true })
   const records = new URL(groupUrl).pathname

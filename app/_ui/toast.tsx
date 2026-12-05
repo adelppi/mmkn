@@ -56,10 +56,10 @@ const ICONS: Record<ToastTone, React.ComponentType<{ className?: string }>> = {
   failed: XIcon,
 }
 
-/** 下端に積む。**新しいものが下**で、画面の幅は本体（`Screen`）に合わせる。 */
+/** 下端に積む。**新しいものが下**で、画面の幅は本体（`Screen`）に合わせる。シートよりも上に出す。 */
 function ToastList({ toasts }: { readonly toasts: readonly Toast[] }) {
   return (
-    <div className="mmkn-toast-stack pointer-events-none fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-md flex-col gap-2.5 px-3.5">
+    <div className="mmkn-toast-stack pointer-events-none fixed inset-x-0 bottom-0 z-60 mx-auto flex w-full max-w-md flex-col gap-2.5 px-3.5">
       {toasts.map((toast) => {
         const Icon = ICONS[toast.tone]
 

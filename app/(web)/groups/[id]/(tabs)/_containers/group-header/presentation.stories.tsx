@@ -10,9 +10,6 @@ import { GroupHeaderPresentation } from './presentation'
  *
  * **前提条件を満たさなかった 3 区別**（未ログイン／見つからない／Member でない）を並べる
  * （`docs/domain/group.md`「前提条件を満たさなかったとき」）。
- *
- * **どのタブを選んでいるかはここに出ない。** 選択はいまの場所から決まるため
- * （`app/_ui/tab-bar.tsx`）、props だけでは再現できない。
  */
 const meta = {
   component: GroupHeaderPresentation,

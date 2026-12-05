@@ -1,43 +1,43 @@
 import Link from 'next/link'
 
 import { Button } from '@/app/_ui/button'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { Empty, Notice } from '@/app/_ui/notice'
+import { Panel, PanelFooter, PanelHeader } from '@/app/_ui/sheet'
 import type { AccountView } from '@/src/adapter/web/presenter/account'
 
-/** アカウント（設計 12）。**ログイン手段の追加と削除は持たない**（`docs/features.md`）。 */
+/**
+ * アカウント（設計 12）。**ログイン手段の追加と削除は持たない**（`docs/features.md`）。
+ *
+ * 一覧から開いたときはシートとして重なる（`app/_ui/sheet.tsx`）。
+ */
 export function AccountPresentation(
   props: AccountView & { readonly logOutAction: () => void },
 ) {
   if (props.kind === 'notAuthenticated') {
     return (
-      <Screen>
-        <AppBar>アカウント</AppBar>
+      <Panel>
+        <PanelHeader title="アカウント" closeHref={props.loginHref} />
         <Empty>
           <Notice>{props.message}</Notice>
           <Button asChild variant="outline" className="font-normal">
             <Link href={props.loginHref}>ログインする</Link>
           </Button>
         </Empty>
-      </Screen>
+      </Panel>
     )
   }
 
   return (
-    <Screen>
-      <AppBar>
-        <Link href={props.groupsHref} className="text-muted-foreground">
-          もどる
-        </Link>
-        <span>{props.name}</span>
-      </AppBar>
+    <Panel>
+      <PanelHeader title={props.name} closeHref={props.groupsHref} />
 
-      <section className="flex flex-col gap-4 p-4">
+      <PanelFooter className="pt-3">
         <form action={props.logOutAction}>
-          <Button type="submit" variant="ghost" className="w-full font-normal text-muted-foreground">
+          <Button type="submit" variant="outline" className="h-11 w-full font-normal">
             ログアウト
           </Button>
         </form>
-      </section>
-    </Screen>
+      </PanelFooter>
+    </Panel>
   )
 }

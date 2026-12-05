@@ -3,13 +3,13 @@ import { ChevronLeftIcon, SettingsIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { AppBar, Notice } from '@/app/_ui/notice'
-import { TabBar } from '@/app/_ui/tab-bar'
 import type { GroupHeaderView } from '@/src/adapter/web/presenter/group'
 
 /**
  * グループの上端（設計 03〜05 に共通。`docs/adr/0009-web-ui.md`「上端を共有する」）。
  *
- * `children` はタブの上に入るもの（設計 03 の「あなたの収支」）。**出し分けは渡す側が決める。**
+ * `children` は上端の下に入るもの（設計 03 の「あなたの収支」）。**出し分けは渡す側が決める。**
+ * タブは下端にある（`../group-nav`）。
  */
 export function GroupHeaderPresentation(props: GroupHeaderView & { readonly children?: ReactNode }) {
   if (props.kind !== 'ok') {
@@ -40,8 +40,6 @@ export function GroupHeaderPresentation(props: GroupHeaderView & { readonly chil
       </AppBar>
 
       {props.children}
-
-      <TabBar tabs={props.tabs} />
     </>
   )
 }

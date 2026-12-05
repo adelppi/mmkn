@@ -5,19 +5,18 @@ import { ChevronLeftIcon, PencilIcon, Trash2Icon } from 'lucide-react'
 import { useActionState } from 'react'
 
 import { Button } from '@/app/_ui/button'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/app/_ui/dialog'
 import { Row } from '@/app/_ui/field'
 import { Money } from '@/app/_ui/money'
 import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import {
+  PanelFooter,
+  PanelHeader,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTrigger,
+} from '@/app/_ui/sheet'
 import { useUnreachableGuard } from '@/app/_ui/toast'
 import type { FormAction } from '@/src/adapter/web/presenter/form'
 import type { NoticeView } from '@/src/adapter/web/presenter/notice'
@@ -48,6 +47,19 @@ export function RecordDetailPresentation(
       </Screen>
     )
   }
+
+  // 削除が通らなかったことは、確認のシートの中にも、閉じたあとの画面にも出す。
+  const failure =
+    deleted.kind === 'conflict' ? (
+      <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
+        <Notice tone="error">{deleted.message}</Notice>
+        <Button asChild variant="outline" size="sm" className="self-start font-normal">
+          <Link href={deleted.reloadHref}>最新を読み込む</Link>
+        </Button>
+      </div>
+    ) : deleted.kind === 'denied' || deleted.kind === 'invalid' ? (
+      <Notice tone="error">{deleted.message}</Notice>
+    ) : null
 
   return (
     <Screen>
@@ -107,37 +119,24 @@ export function RecordDetailPresentation(
           </section>
         )}
 
-        {deleted.kind === 'conflict' ? (
-          <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
-            <Notice tone="error">{deleted.message}</Notice>
-            <Button asChild variant="outline" size="sm" className="self-start font-normal">
-              <Link href={deleted.reloadHref}>最新を読み込む</Link>
-            </Button>
-          </div>
-        ) : null}
-        {deleted.kind === 'denied' || deleted.kind === 'invalid' ? (
-          <Notice tone="error">{deleted.message}</Notice>
-        ) : null}
+        {failure}
 
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="ghost" className="mt-auto font-normal text-destructive">
+        {/* 確認は場所を持たないシートで出す（`docs/adr/0009-web-ui.md`「ボトムシートと URL」）。 */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" className="mt-auto h-11 font-normal text-destructive">
               <Trash2Icon />
               削除する
             </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>この記録を削除しますか</DialogTitle>
-              <DialogDescription>削除すると元に戻せません。</DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline" className="flex-1 font-normal">
-                  やめる
-                </Button>
-              </DialogClose>
-              <form action={remove} className="flex-1">
+          </SheetTrigger>
+          <SheetContent>
+            <PanelHeader title="この記録を削除しますか" />
+            <PanelFooter>
+              <SheetDescription className="mb-3 text-muted-foreground">
+                削除すると元に戻せません。
+              </SheetDescription>
+              {failure === null ? null : <div className="mb-3">{failure}</div>}
+              <form action={remove}>
                 <input type="hidden" name="type" value={props.form.type} readOnly />
                 <input type="hidden" name="groupId" value={props.form.groupId} readOnly />
                 <input type="hidden" name="recordId" value={props.form.recordId} readOnly />
@@ -146,14 +145,19 @@ export function RecordDetailPresentation(
                   type="submit"
                   variant="destructive"
                   disabled={pending}
-                  className="w-full font-normal"
+                  className="h-11 w-full font-normal"
                 >
                   削除する
                 </Button>
               </form>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+              <SheetClose asChild>
+                <Button variant="outline" className="h-11 font-normal">
+                  やめる
+                </Button>
+              </SheetClose>
+            </PanelFooter>
+          </SheetContent>
+        </Sheet>
       </div>
     </Screen>
   )
