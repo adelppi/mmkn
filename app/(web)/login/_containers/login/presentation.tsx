@@ -24,7 +24,7 @@ export function LoginPresentation(props: LoginView & { readonly action: (data: F
         </Button>
       </form>
 
-      <p className="text-xs leading-loose text-subtle">
+      <p className="text-xs leading-loose text-muted-foreground">
         はじめての方も、そのまま進むと名前を決める画面になります。
       </p>
     </Screen>

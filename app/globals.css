@@ -91,8 +91,12 @@
     border-color: var(--border);
   }
 
+  /*
+   * 地は画面の本体（`Screen`）と同じ色にする（設計「ベーシック 2」）。端で跳ねたときや、本体より
+   * 広い画面でも、本体の外が別の色に見えない。`--background` は押せるもの（輪郭だけのボタン）の色に残る。
+   */
   body {
-    background: var(--background);
+    background: var(--card);
     color: var(--foreground);
     font-family: var(--font-sans);
     /* 設計の本文は細い。日本語でも読めるところまでにとどめる */

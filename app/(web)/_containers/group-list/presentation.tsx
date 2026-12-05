@@ -3,7 +3,7 @@ import { PlusIcon, SettingsIcon, UsersIcon } from 'lucide-react'
 
 import { Button } from '@/app/_ui/button'
 import { Money } from '@/app/_ui/money'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { AppBar, AppBarAction, AppBarTitle, Empty, Notice, Screen } from '@/app/_ui/notice'
 import type { GroupListView } from '@/src/adapter/web/presenter/group'
 
 /** グループ一覧（設計 02）。並ぶ収支は**自分の分だけ**である。 */
@@ -12,7 +12,7 @@ export function GroupListPresentation(props: GroupListView) {
     return (
       <Screen>
         <AppBar>
-          <span className="tabular tracking-[0.2em]">mmkn</span>
+          <AppBarTitle className="tabular tracking-[0.2em]">mmkn</AppBarTitle>
         </AppBar>
         <Empty>
           <Notice>{props.message}</Notice>
@@ -27,11 +27,10 @@ export function GroupListPresentation(props: GroupListView) {
   return (
     <Screen>
       <AppBar>
-        <span className="tabular tracking-[0.2em]">mmkn</span>
-        <Link href={props.accountHref} className="text-muted-foreground">
-          <SettingsIcon className="size-4" />
-          <span className="sr-only">アカウント</span>
-        </Link>
+        <AppBarTitle className="tabular tracking-[0.2em]">mmkn</AppBarTitle>
+        <AppBarAction href={props.accountHref} label="アカウント">
+          <SettingsIcon />
+        </AppBarAction>
       </AppBar>
 
       {props.kind === 'empty' ? (
@@ -41,7 +40,7 @@ export function GroupListPresentation(props: GroupListView) {
           作るか、招待リンクから参加すると、ここに並びます。
         </Empty>
       ) : (
-        <ul className="flex flex-1 flex-col gap-3 p-4">
+        <ul className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
           {props.groups.map((group) => (
             <li key={group.id}>
               <Link
@@ -57,7 +56,7 @@ export function GroupListPresentation(props: GroupListView) {
                 </div>
 
                 {group.balances.length === 0 ? (
-                  <span className="text-sm text-subtle">収支なし</span>
+                  <span className="text-sm text-muted-foreground">収支なし</span>
                 ) : (
                   <div className="flex flex-col gap-2">
                     {group.balances.map((balance) => (

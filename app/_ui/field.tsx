@@ -28,7 +28,7 @@ export function Field({
         {label}
       </Label>
       {children}
-      {hint === undefined ? null : <p className="text-xs text-subtle">{hint}</p>}
+      {hint === undefined ? null : <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   )
 }

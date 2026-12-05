@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronLeftIcon, ShareIcon } from 'lucide-react'
+import { ShareIcon } from 'lucide-react'
 import { useActionState } from 'react'
 
 import { Button } from '@/app/_ui/button'
 import { Field, Row } from '@/app/_ui/field'
 import { Input } from '@/app/_ui/input'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { AppBar, AppBarBack, AppBarTitle, Empty, Notice, Screen } from '@/app/_ui/notice'
 import { Select } from '@/app/_ui/select'
 import type { FormAction } from '@/src/adapter/web/presenter/form'
 import type { GroupSettingsView, SaveSettingsView } from '@/src/adapter/web/presenter/group'
@@ -32,7 +32,9 @@ export function GroupSettingsPresentation(
   if (props.kind !== 'ok') {
     return (
       <Screen>
-        <AppBar>グループ設定</AppBar>
+        <AppBar>
+          <AppBarTitle>グループ設定</AppBarTitle>
+        </AppBar>
         <Empty>
           <Notice>{props.message}</Notice>
           <Button asChild variant="outline" className="font-normal">
@@ -46,10 +48,7 @@ export function GroupSettingsPresentation(
   return (
     <Screen>
       <AppBar>
-        <Link href={props.groupHref} className="flex items-center gap-2">
-          <ChevronLeftIcon className="size-4.5 text-subtle" />
-          <span>グループ設定</span>
-        </Link>
+        <AppBarBack href={props.groupHref}>グループ設定</AppBarBack>
       </AppBar>
 
       <div className="flex flex-1 flex-col gap-8 p-4 pb-10">

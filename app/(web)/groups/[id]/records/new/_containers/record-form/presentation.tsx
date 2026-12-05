@@ -91,7 +91,7 @@ export function RecordFormPresentation(
         {view.kind === 'conflict' ? (
           <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
             <Notice tone="error">{view.message}</Notice>
-            <Button asChild variant="outline" size="sm" className="self-start font-normal">
+            <Button asChild variant="outline" className="self-start font-normal">
               <Link href={view.reloadHref}>最新を読み込む</Link>
             </Button>
           </div>

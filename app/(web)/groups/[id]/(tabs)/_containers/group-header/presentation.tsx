@@ -1,8 +1,7 @@
-import Link from 'next/link'
-import { ChevronLeftIcon, SettingsIcon } from 'lucide-react'
+import { SettingsIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { AppBar, Notice } from '@/app/_ui/notice'
+import { AppBar, AppBarAction, AppBarBack, Notice } from '@/app/_ui/notice'
 import type { GroupHeaderView } from '@/src/adapter/web/presenter/group'
 
 /**
@@ -16,10 +15,9 @@ export function GroupHeaderPresentation(props: GroupHeaderView & { readonly chil
     return (
       <>
         <AppBar>
-          <Link href={props.groupsHref} className="flex items-center gap-2 text-muted-foreground">
-            <ChevronLeftIcon className="size-4.5 text-subtle" />
+          <AppBarBack href={props.groupsHref} className="text-muted-foreground">
             もどる
-          </Link>
+          </AppBarBack>
         </AppBar>
         <Notice className="p-4">{props.message}</Notice>
       </>
@@ -29,14 +27,10 @@ export function GroupHeaderPresentation(props: GroupHeaderView & { readonly chil
   return (
     <>
       <AppBar>
-        <Link href={props.groupsHref} className="flex min-w-0 items-center gap-2">
-          <ChevronLeftIcon className="size-4.5 shrink-0 text-subtle" />
-          <span className="truncate">{props.name}</span>
-        </Link>
-        <Link href={props.settingsHref} className="shrink-0 text-muted-foreground">
-          <SettingsIcon className="size-4" />
-          <span className="sr-only">設定</span>
-        </Link>
+        <AppBarBack href={props.groupsHref}>{props.name}</AppBarBack>
+        <AppBarAction href={props.settingsHref} label="設定">
+          <SettingsIcon />
+        </AppBarAction>
       </AppBar>
 
       {props.children}

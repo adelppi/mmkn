@@ -58,11 +58,11 @@ export function SettlementListPresentation(
   }
 
   return (
-    <div className="flex flex-1 flex-col pb-8">
+    <div className="flex flex-1 flex-col pb-4">
       {registered.kind === 'changed' ? (
         <div className="mx-4 mt-4 flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
           <Notice tone="error">{registered.message}</Notice>
-          <Button asChild variant="outline" size="sm" className="self-start font-normal">
+          <Button asChild variant="outline" className="self-start font-normal">
             <Link href={registered.reloadHref}>最新の清算案を見る</Link>
           </Button>
         </div>
@@ -72,13 +72,13 @@ export function SettlementListPresentation(
         <section key={currency.currency}>
           <h2 className="flex items-baseline justify-between px-4 pt-6 pb-2">
             <span className="tabular text-sm tracking-[0.08em]">{currency.currency}</span>
-            <span className="text-xs text-subtle">{currency.countLabel}</span>
+            <span className="text-xs text-muted-foreground">{currency.countLabel}</span>
           </h2>
           <ul>
             {currency.rows.map((row) => (
               <li
                 key={`${row.senderMemberId}-${row.recipientMemberId}`}
-                className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3"
+                className="flex min-h-16 items-center justify-between gap-3 border-b border-border/70 px-4 py-2.5"
               >
                 <span className="truncate text-sm">
                   {row.senderName} → {row.recipientName}
@@ -91,7 +91,7 @@ export function SettlementListPresentation(
                     <input type="hidden" name="recipient" value={row.recipientMemberId} readOnly />
                     <input type="hidden" name="currency" value={row.currency} readOnly />
                     <TodayField name="occurredOn" />
-                    <Button type="submit" variant="outline" size="sm" disabled={pending} className="font-normal">
+                    <Button type="submit" variant="outline" disabled={pending} className="font-normal">
                       {row.actionLabel}
                     </Button>
                   </form>
@@ -102,7 +102,7 @@ export function SettlementListPresentation(
         </section>
       ))}
 
-      <p className="px-4 pt-6 text-xs leading-loose text-subtle">{view.note}</p>
+      <p className="px-4 pt-6 text-xs leading-loose text-muted-foreground">{view.note}</p>
     </div>
   )
 }
