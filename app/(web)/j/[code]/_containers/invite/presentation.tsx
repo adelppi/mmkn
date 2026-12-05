@@ -6,7 +6,7 @@ import { useActionState } from 'react'
 import { Button } from '@/app/_ui/button'
 import { Field } from '@/app/_ui/field'
 import { Input } from '@/app/_ui/input'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { AppBar, AppBarTitle, Empty, Notice, Screen } from '@/app/_ui/notice'
 import type { FormAction } from '@/src/adapter/web/presenter/form'
 import type { InviteView, JoinView } from '@/src/adapter/web/presenter/group'
 
@@ -22,7 +22,9 @@ export function InvitePresentation(
   if (props.kind !== 'ok') {
     return (
       <Screen>
-        <AppBar>グループに参加</AppBar>
+        <AppBar>
+        <AppBarTitle>グループに参加</AppBarTitle>
+      </AppBar>
         <Empty>
           <Notice>{props.message}</Notice>
           <Button asChild variant="outline" className="font-normal">
@@ -37,9 +39,11 @@ export function InvitePresentation(
 
   return (
     <Screen>
-      <AppBar>グループに参加</AppBar>
+      <AppBar>
+        <AppBarTitle>グループに参加</AppBarTitle>
+      </AppBar>
 
-      <form action={join} className="flex flex-1 flex-col gap-6 p-4">
+      <form action={join} className="flex flex-1 flex-col gap-6 p-4 pb-7">
         <input type="hidden" name="inviteCode" value={props.form.inviteCode} readOnly />
 
         <div className="flex flex-col gap-2 rounded-lg border border-border p-4">

@@ -17,7 +17,7 @@ export function Choice({
   return (
     <label
       className={cn(
-        'inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-input px-3 py-1.5 text-sm text-muted-foreground transition-colors',
+        'inline-flex h-11 min-w-16 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-input px-4 text-sm text-muted-foreground transition-colors',
         'has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground',
         'has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
         'has-[:disabled]:cursor-not-allowed has-[:disabled]:border-border has-[:disabled]:text-disabled',

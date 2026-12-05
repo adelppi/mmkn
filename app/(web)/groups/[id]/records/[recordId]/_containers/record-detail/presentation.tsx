@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronLeftIcon, PencilIcon, Trash2Icon } from 'lucide-react'
+import { PencilIcon, Trash2Icon } from 'lucide-react'
 import { useActionState } from 'react'
 
 import { Button } from '@/app/_ui/button'
 import { Row } from '@/app/_ui/field'
 import { Money } from '@/app/_ui/money'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { AppBar, AppBarAction, AppBarBack, AppBarTitle, Empty, Notice, Screen } from '@/app/_ui/notice'
 import {
   PanelFooter,
   PanelHeader,
@@ -37,7 +37,9 @@ export function RecordDetailPresentation(
   if (props.kind !== 'ok') {
     return (
       <Screen>
-        <AppBar>記録の詳細</AppBar>
+        <AppBar>
+          <AppBarTitle>記録の詳細</AppBarTitle>
+        </AppBar>
         <Empty>
           <Notice>{props.message}</Notice>
           <Button asChild variant="outline" className="font-normal">
@@ -53,7 +55,7 @@ export function RecordDetailPresentation(
     deleted.kind === 'conflict' ? (
       <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
         <Notice tone="error">{deleted.message}</Notice>
-        <Button asChild variant="outline" size="sm" className="self-start font-normal">
+        <Button asChild variant="outline" className="self-start font-normal">
           <Link href={deleted.reloadHref}>最新を読み込む</Link>
         </Button>
       </div>
@@ -64,14 +66,10 @@ export function RecordDetailPresentation(
   return (
     <Screen>
       <AppBar>
-        <Link href={props.groupHref} className="flex min-w-0 items-center gap-2">
-          <ChevronLeftIcon className="size-4.5 shrink-0 text-subtle" />
-          <span className="truncate">{props.title}</span>
-        </Link>
-        <Link href={props.editHref} className="shrink-0 text-muted-foreground">
-          <PencilIcon className="size-4" />
-          <span className="sr-only">編集</span>
-        </Link>
+        <AppBarBack href={props.groupHref}>{props.title}</AppBarBack>
+        <AppBarAction href={props.editHref} label="編集">
+          <PencilIcon />
+        </AppBarAction>
       </AppBar>
 
       <div className="flex flex-1 flex-col gap-6 p-4">
@@ -102,7 +100,7 @@ export function RecordDetailPresentation(
 
         {props.shares.length === 0 ? null : (
           <section className="flex flex-col gap-2">
-            <h2 className="text-xs text-subtle">
+            <h2 className="text-xs text-muted-foreground">
               負担する人　<span className="tabular">{props.shares.length}</span> 人
             </h2>
             <ul className="rounded-lg border border-border">

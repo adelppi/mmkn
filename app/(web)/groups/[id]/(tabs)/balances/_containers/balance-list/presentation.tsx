@@ -21,22 +21,22 @@ export function BalanceListPresentation(props: BalanceView) {
   if (props.kind === 'empty') return <Empty>{props.message}</Empty>
 
   return (
-    <div className="flex flex-1 flex-col pb-8">
+    <div className="flex flex-1 flex-col pb-4">
       {props.currencies.map((currency) => (
         <section key={currency.currency}>
           <h2 className="flex items-baseline gap-3 px-4 pt-6 pb-2">
             <span className="tabular text-sm tracking-[0.08em]">{currency.currency}</span>
-            <span className="text-xs text-subtle">{currency.currencyLabel}</span>
+            <span className="text-xs text-muted-foreground">{currency.currencyLabel}</span>
           </h2>
           <ul>
             {currency.rows.map((row) => (
               <li
                 key={row.memberId}
-                className="flex items-baseline justify-between gap-3 border-b border-border/70 px-4 py-3"
+                className="flex min-h-12 items-center justify-between gap-3 border-b border-border/70 px-4 py-2.5"
               >
                 <span className="truncate text-sm">
                   {row.displayName}
-                  {row.isViewer ? <span className="text-subtle">（自分）</span> : null}
+                  {row.isViewer ? <span className="text-muted-foreground">（自分）</span> : null}
                 </span>
                 <Money {...row.money} />
               </li>

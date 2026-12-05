@@ -25,7 +25,7 @@ export function RecordListPresentation(props: RecordListView) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-4">
         {props.kind === 'empty' ? (
           <Empty>
             <WalletIcon className="size-5.5 text-border" />
@@ -34,13 +34,13 @@ export function RecordListPresentation(props: RecordListView) {
         ) : (
           props.days.map((day) => (
             <section key={day.occurredOn}>
-              <h2 className="px-4 pt-5 pb-2 text-xs text-subtle">{day.label}</h2>
+              <h2 className="px-4 pt-5 pb-2 text-xs text-muted-foreground">{day.label}</h2>
               <ul>
                 {day.rows.map((row) => (
                   <li key={row.id}>
                     <Link
                       href={row.href}
-                      className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3"
+                      className="flex min-h-15 items-center justify-between gap-3 border-b border-border/70 px-4 py-2.5"
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         {row.type === 'transfer' ? (
@@ -48,7 +48,7 @@ export function RecordListPresentation(props: RecordListView) {
                         ) : null}
                         <span className="flex min-w-0 flex-col gap-1">
                           <span className="truncate text-sm">{row.title}</span>
-                          <span className="truncate text-xs text-subtle">{row.detail}</span>
+                          <span className="truncate text-xs text-muted-foreground">{row.detail}</span>
                         </span>
                       </span>
                       <Money {...row.money} />
