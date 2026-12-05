@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeftRightIcon, PlusIcon, WalletIcon } from 'lucide-react'
+import { ArrowLeftRightIcon, WalletIcon } from 'lucide-react'
 
 import { Button } from '@/app/_ui/button'
 import { Money } from '@/app/_ui/money'
@@ -9,7 +9,7 @@ import type { RecordListView } from '@/src/adapter/web/presenter/record'
 /**
  * 記録一覧（設計 03）。並びはビューモデルの通りで、ここで並べ替えない。
  *
- * **あふれるのは一覧だけである。** 「支払いを記録する」は一覧の外にあり、画面の下端にとどまる。
+ * **あふれるのは一覧だけである。** 「支払いを記録する」は一覧の外（下部ナビ）にあり、画面の下端にとどまる。
  */
 export function RecordListPresentation(props: RecordListView) {
   if (props.kind !== 'ok' && props.kind !== 'empty') {
@@ -59,15 +59,6 @@ export function RecordListPresentation(props: RecordListView) {
             </section>
           ))
         )}
-      </div>
-
-      <div data-bottom-bar className="shrink-0 border-t border-border p-4 pb-7">
-        <Button asChild className="h-11 w-full font-normal">
-          <Link href={props.newRecordHref}>
-            <PlusIcon />
-            支払いを記録する
-          </Link>
-        </Button>
       </div>
     </div>
   )

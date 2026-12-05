@@ -219,6 +219,7 @@ export type GroupTab = 'records' | 'balances' | 'settlement'
 
 /** タブ 1 つ分。**どれを見ているかは持たない**（`docs/adr/0009-web-ui.md`「上端を共有する」）。 */
 export type GroupTabView = {
+  readonly tab: GroupTab
   readonly href: string
   readonly label: string
 }
@@ -266,7 +267,7 @@ export const toGroupHeaderView = (
     groupsHref: route.groups(),
     settingsHref: route.settings(groupId),
     newRecordHref: route.newRecord(groupId),
-    tabs: TAB_LABELS.map(({ tab, label }) => ({ href: tabHref(tab, groupId), label })),
+    tabs: TAB_LABELS.map(({ tab, label }) => ({ tab, href: tabHref(tab, groupId), label })),
   }
 }
 

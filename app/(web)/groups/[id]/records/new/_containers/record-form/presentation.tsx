@@ -1,15 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { XIcon } from 'lucide-react'
 import { useActionState, useState } from 'react'
 
 import { Button } from '@/app/_ui/button'
 import { Choice, ChoiceGroup } from '@/app/_ui/choice'
 import { Field } from '@/app/_ui/field'
 import { Input } from '@/app/_ui/input'
-import { AppBar, Empty, Notice, Screen } from '@/app/_ui/notice'
+import { Empty, Notice } from '@/app/_ui/notice'
 import { Select } from '@/app/_ui/select'
+import { Panel, PanelBody, PanelFooter, PanelHeader } from '@/app/_ui/sheet'
 import { useUnreachableGuard } from '@/app/_ui/toast'
 import { DateInput } from '@/app/_ui/today'
 import type { FormProps } from '@/src/adapter/web/presenter/form'
@@ -18,6 +18,8 @@ import type { RecordFormView } from '@/src/adapter/web/presenter/record'
 
 /**
  * 記録の登録・編集（設計 06・07）。**1 枚のフォームで支払いと送金の両方を扱う。**
+ *
+ * 画面の中から開いたときはシートとして重なり、直接開いたときはページになる（`app/_ui/sheet.tsx`）。
  *
  * 業務ルールをここに書かない（`docs/adr/0009-web-ui.md`「クライアント側の入力検査」）。
  */
@@ -34,15 +36,15 @@ export function RecordFormPresentation(
 
   if (view.kind === 'denied') {
     return (
-      <Screen>
-        <AppBar>記録する</AppBar>
+      <Panel>
+        <PanelHeader title="記録する" closeHref={view.groupsHref} />
         <Empty>
           <Notice>{view.message}</Notice>
           <Button asChild variant="outline" className="font-normal">
             <Link href={view.groupsHref}>グループ一覧へ</Link>
           </Button>
         </Empty>
-      </Screen>
+      </Panel>
     )
   }
 
@@ -50,15 +52,14 @@ export function RecordFormPresentation(
   const editing = form.recordId !== ''
 
   return (
-    <Screen>
-      <AppBar>
-        <Link href={form.cancelHref} className="text-muted-foreground">
-          <XIcon className="size-4.5" />
-          <span className="sr-only">やめる</span>
-        </Link>
-        {editing ? (
-          <span>記録を編集</span>
-        ) : (
+    <Panel>
+      {editing ? (
+        <PanelHeader title="記録を編集" closeHref={form.cancelHref} />
+      ) : (
+        <PanelHeader
+          title={type === 'payment' ? '支払いを記録' : '送金を記録'}
+          closeHref={form.cancelHref}
+        >
           <span className="flex gap-[3px] rounded-lg bg-muted p-[3px]">
             {(['payment', 'transfer'] as const).map((value) => (
               <button
@@ -68,22 +69,33 @@ export function RecordFormPresentation(
                 aria-pressed={type === value}
                 className={
                   type === value
-                    ? 'rounded-md bg-card px-4 py-1.5 text-sm shadow-sm'
-                    : 'rounded-md px-4 py-1.5 text-sm text-muted-foreground'
+                    ? 'flex h-9.5 items-center rounded-md bg-card px-5 shadow-[0_1px_3px_rgba(27,26,23,0.10)]'
+                    : 'flex h-9.5 items-center rounded-md px-5 text-muted-foreground'
                 }
               >
                 {value === 'payment' ? '支払い' : '送金'}
               </button>
             ))}
           </span>
-        )}
-      </AppBar>
+        </PanelHeader>
+      )}
 
-      <form action={action} className="flex flex-1 flex-col gap-6 p-4">
+      {/* 中身と下端の操作を、外枠の並びにそのまま載せる（あふれるのは中身だけ）。 */}
+      <form action={action} className="contents">
         <input type="hidden" name="type" value={type} readOnly />
         <input type="hidden" name="groupId" value={form.groupId} readOnly />
         <input type="hidden" name="recordId" value={form.recordId} readOnly />
         <input type="hidden" name="version" value={form.version} readOnly />
+
+        <PanelBody>
+        {view.kind === 'conflict' ? (
+          <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
+            <Notice tone="error">{view.message}</Notice>
+            <Button asChild variant="outline" size="sm" className="self-start font-normal">
+              <Link href={view.reloadHref}>最新を読み込む</Link>
+            </Button>
+          </div>
+        ) : null}
 
         <div className="flex gap-2.5">
           <Select
@@ -194,20 +206,14 @@ export function RecordFormPresentation(
         </Field>
 
         {view.kind === 'invalid' ? <Notice tone="error">{view.message}</Notice> : null}
+        </PanelBody>
 
-        {view.kind === 'conflict' ? (
-          <div className="flex flex-col gap-2 rounded-lg border border-destructive-border p-4">
-            <Notice tone="error">{view.message}</Notice>
-            <Button asChild variant="outline" size="sm" className="self-start font-normal">
-              <Link href={view.reloadHref}>最新を読み込む</Link>
-            </Button>
-          </div>
-        ) : null}
-
-        <Button type="submit" disabled={pending} className="mt-auto h-11 font-normal">
-          {form.submitLabel}
-        </Button>
+        <PanelFooter>
+          <Button type="submit" disabled={pending} className="h-11 font-normal">
+            {form.submitLabel}
+          </Button>
+        </PanelFooter>
       </form>
-    </Screen>
+    </Panel>
   )
 }

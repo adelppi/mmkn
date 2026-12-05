@@ -35,3 +35,15 @@ export function RowsSkeleton({ rows = 5, className }: { readonly rows?: number; 
     </div>
   )
 }
+
+/** シートの中身が届くまでの置き換え（設計「シート」「読み込み中」）。見出しの高さだけ先に取る。 */
+export function SheetSkeleton() {
+  return (
+    <>
+      <div className="flex h-13 shrink-0 items-center px-4">
+        <Skeleton className="w-24" />
+      </div>
+      <RowsSkeleton rows={3} />
+    </>
+  )
+}

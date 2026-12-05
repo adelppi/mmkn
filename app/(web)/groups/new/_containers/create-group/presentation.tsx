@@ -1,32 +1,28 @@
 'use client'
 
-import Link from 'next/link'
 import { useActionState } from 'react'
 
 import { Button } from '@/app/_ui/button'
 import { Field } from '@/app/_ui/field'
 import { Input } from '@/app/_ui/input'
-import { AppBar, Notice, Screen } from '@/app/_ui/notice'
+import { Notice } from '@/app/_ui/notice'
 import { Select } from '@/app/_ui/select'
+import { Panel, PanelBody, PanelFooter, PanelHeader } from '@/app/_ui/sheet'
 import type { FormProps } from '@/src/adapter/web/presenter/form'
 import type { CreateGroupView } from '@/src/adapter/web/presenter/group'
 
-/** グループ作成（設計 09）。 */
+/** グループ作成（設計 09）。一覧から開いたときはシートとして重なる（`app/_ui/sheet.tsx`）。 */
 export function CreateGroupPresentation(
   props: FormProps<CreateGroupView> & { readonly groupsHref: string },
 ) {
   const [view, action, pending] = useActionState(props.action, props)
 
   return (
-    <Screen>
-      <AppBar>
-        <Link href={props.groupsHref} className="text-muted-foreground">
-          もどる
-        </Link>
-        <span>グループを作成</span>
-      </AppBar>
+    <Panel>
+      <PanelHeader title="グループを作成" closeHref={props.groupsHref} />
 
-      <form action={action} className="flex flex-1 flex-col gap-5 p-4">
+      <form action={action} className="contents">
+        <PanelBody>
         <Field label="グループ名" htmlFor="name">
           <Input
             id="name"
@@ -49,11 +45,14 @@ export function CreateGroupPresentation(
         </Field>
 
         {view.kind === 'invalid' ? <Notice tone="error">{view.message}</Notice> : null}
+        </PanelBody>
 
-        <Button type="submit" disabled={pending} className="mt-auto h-11 font-normal">
-          作成する
-        </Button>
+        <PanelFooter>
+          <Button type="submit" disabled={pending} className="h-11 font-normal">
+            作成する
+          </Button>
+        </PanelFooter>
       </form>
-    </Screen>
+    </Panel>
   )
 }

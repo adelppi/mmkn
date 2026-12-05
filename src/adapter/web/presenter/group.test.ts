@@ -80,9 +80,9 @@ describe('グループの上端', () => {
     const view = toGroupHeaderView(ok({ group, viewer }))
 
     expect(view.kind === 'ok' && view.tabs).toEqual([
-      { href: '/groups/g1', label: '記録' },
-      { href: '/groups/g1/balances', label: '収支' },
-      { href: '/groups/g1/settlement', label: '精算' },
+      { tab: 'records', href: '/groups/g1', label: '記録' },
+      { tab: 'balances', href: '/groups/g1/balances', label: '収支' },
+      { tab: 'settlement', href: '/groups/g1/settlement', label: '精算' },
     ])
   })
 

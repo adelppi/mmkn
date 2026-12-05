@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
+import { Sheet, SheetContent } from '@/app/_ui/sheet'
 import { unreachableNotice } from '@/src/adapter/web/presenter/notice'
 import {
   initialRecordFormView,
@@ -97,4 +98,27 @@ export const 同時に編集された: Story = {
 
 export const メンバーでない: Story = {
   args: toRecordFormView(paymentForm, err({ kind: 'notMember' }), 'paymentRecorded'),
+}
+
+/**
+ * 画面の中から開いたときの出方（`docs/adr/0009-web-ui.md`「ボトムシートと URL」）。
+ * 中身は同じで、外枠だけがシートになる。
+ */
+const inSheet: Story['decorators'] = [
+  (Story) => (
+    <Sheet open>
+      <SheetContent aria-describedby={undefined}>
+        <Story />
+      </SheetContent>
+    </Sheet>
+  ),
+]
+
+export const シートで支払いを登録: Story = { args: 支払いを登録.args, decorators: inSheet }
+
+export const シートで送金を登録: Story = { args: 送金を登録.args, decorators: inSheet }
+
+export const シートで同時に編集された: Story = {
+  args: toRecordFormView(editForm, err({ kind: 'versionConflict' }), 'paymentRecorded'),
+  decorators: inSheet,
 }

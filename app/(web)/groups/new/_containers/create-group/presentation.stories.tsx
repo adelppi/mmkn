@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
+import { Sheet, SheetContent } from '@/app/_ui/sheet'
 import { initialCreateGroupView, toCreateGroupView } from '@/src/adapter/web/presenter/group'
 import { err, ok } from '@/src/domain/result'
 import { groupOf, taro } from '@/src/usecase/fixture'
@@ -44,3 +45,19 @@ export const 作成できた: Story = {
     ok(groupOf([{ user: taro, memberId: 'm1' }], { name: '台湾旅行' })),
   ),
 }
+
+/**
+ * 画面の中から開いたときの出方（`docs/adr/0009-web-ui.md`「ボトムシートと URL」）。
+ * 中身は同じで、外枠だけがシートになる。
+ */
+const inSheet: Story['decorators'] = [
+  (Story) => (
+    <Sheet open>
+      <SheetContent aria-describedby={undefined}>
+        <Story />
+      </SheetContent>
+    </Sheet>
+  ),
+]
+
+export const シートで入力前: Story = { args: 入力前.args, decorators: inSheet }

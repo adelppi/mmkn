@@ -51,9 +51,8 @@ export type RecordListView =
   | {
       readonly kind: 'ok'
       readonly days: readonly RecordDayView[]
-      readonly newRecordHref: string
     }
-  | { readonly kind: 'empty'; readonly message: string; readonly newRecordHref: string }
+  | { readonly kind: 'empty'; readonly message: string }
   | {
       readonly kind: 'notAuthenticated' | 'notFound' | 'notMember'
       readonly message: string
@@ -104,13 +103,11 @@ export const toRecordListView = (
   }
 
   const { group, records } = result.value
-  const newRecordHref = route.newRecord(group.id)
 
   if (records.length === 0) {
     return {
       kind: 'empty',
       message: 'まだ記録がありません。最初の支払いを記録すると、ここに並びます。',
-      newRecordHref,
     }
   }
 
@@ -131,7 +128,7 @@ export const toRecordListView = (
     last.rows.push(toRow(group, versioned))
   }
 
-  return { kind: 'ok', days, newRecordHref }
+  return { kind: 'ok', days }
 }
 
 // ── 記録の登録・編集 ──────────────────────────────────────────────────────────
